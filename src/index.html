@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Сметная · Бюджет проекта</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="top">
+        <strong><i>₽</i> Сметная</strong>
+        <form id="connect">
+          <label for="address">Адрес сервера</label>
+          <input
+            id="address"
+            placeholder="localhost:8080"
+            required
+            maxlength="200"
+            autocomplete="off"
+          />
+          <button class="dark">Подключить</button>
+        </form>
+      </div>
+    </header>
+    <main>
+      <div class="headline">
+        <div>
+          <small>ПРОЕКТНАЯ СМЕТА</small>
+          <h1>Расчёт бюджета</h1>
+        </div>
+        <button id="new">+ Новая смета</button>
+      </div>
+      <div id="status" role="status">
+        Введите адрес сервера и нажмите «Подключить».
+      </div>
+      <div class="layout">
+        <section class="paper">
+          <div class="name">
+            <label
+              >Название проекта<input
+                id="name"
+                maxlength="80"
+                placeholder="Например, ремонт кабинета"
+            /></label>
+            <label
+              >Резерв, %<input
+                type="number"
+                id="reserve"
+                min="0"
+                max="100"
+                step="1"
+                value="10"
+            /></label>
+          </div>
+          <div class="title">
+            <h2>Позиции</h2>
+            <button id="example">Заполнить пример</button>
+          </div>
+          <div class="grid labels">
+            <span>Наименование</span><span>Ед.</span><span>Кол-во</span
+            ><span>Цена, ₽</span><span>Сумма, ₽</span>
+          </div>
+          <div id="rows"></div>
+          <button id="add">+ Добавить позицию</button>
+          <div class="actions">
+            <button id="calc">Рассчитать</button
+            ><button class="dark" id="save">Сохранить</button>
+          </div>
+        </section>
+        <aside>
+          <section class="summary">
+            <small>БЮДЖЕТ С РЕЗЕРВОМ</small> <output id="total">—</output>
+            <div class="line"><span>Позиции</span><b id="subtotal">—</b></div>
+            <div class="line"><span>Резерв</span><b id="extra">—</b></div>
+          </section>
+          <section class="paper">
+            <div class="title">
+              <h2>Мои сметы</h2>
+              <button id="refresh" aria-label="Обновить список">↻</button>
+            </div>
+            <div id="saved">Нет подключения</div>
+          </section>
+        </aside>
+      </div>
+    </main>
+    <template id="row"
+      ><div class="grid row">
+        <input
+          placeholder="Работа или материал"
+          aria-label="Наименование"
+          maxlength="80"
+        />
+        <input aria-label="Единица" maxlength="12" placeholder="шт." />
+        <input aria-label="Количество" inputmode="decimal" maxlength="10" />
+        <input aria-label="Цена" inputmode="decimal" maxlength="12" />
+        <output>—</output><button aria-label="Удалить позицию">×</button>
+      </div></template
+    >
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
