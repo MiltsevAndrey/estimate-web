@@ -4,12 +4,15 @@
 
 ## Запуск для защиты
 
-1. Запустите сервер из образа `ghcr.io/miltsevandrey/estimate-api:latest`.
+В Windows откройте Docker Desktop в режиме Linux-контейнеров. Перед запуском проверьте, что `docker version` выводит раздел `Server`.
+
+1. Запустите сервер. Скопируйте команду целиком в PowerShell или Bash.
 
    ```sh
-   docker run --rm -p 127.0.0.1:8080:8080 -v estimate-data:/data \
-     ghcr.io/miltsevandrey/estimate-api:latest
+   docker run --rm -p 127.0.0.1:8080:8080 -v estimate-data:/data ghcr.io/miltsevandrey/estimate-api:latest
    ```
+
+   Оставьте терминал открытым и проверьте, что [API отвечает](http://127.0.0.1:8080/health) сообщением `{"status":"ok"}`.
 2. Откройте [веб-клиент](https://miltsevandrey.github.io/estimate-web/), введите `127.0.0.1:8080` и нажмите «Подключить». Браузер запомнит адрес после успешного подключения.
 3. Нажмите «Заполнить пример» → «Рассчитать». Итог составит 5 500 ₽. Чтобы добавить смету в список, нажмите «Сохранить».
 
